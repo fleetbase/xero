@@ -1,0 +1,28 @@
+<div class="xero-tenant-picker" data-test-xero-tenants ...attributes>
+    {{#if this.tenants.length}}
+        <ul class="xero-tenant-list">
+            {{#each this.tenants as |tenant|}}
+                <li class="xero-tenant" data-test-xero-tenant={{tenant.id}}>
+                    <div class="xero-tenant-details">
+                        <div class="xero-tenant-name">{{tenant.name}}</div>
+                        {{#if (or tenant.country tenant.currency)}}
+                            <div class="xero-tenant-meta">{{tenant.country}} {{tenant.currency}}</div>
+                        {{/if}}
+                    </div>
+                    <Button
+                        @size="xs"
+                        @type="primary"
+                        @text={{t "xero.tenants.use"}}
+                        @onClick={{fn this.select tenant}}
+                        @isLoading={{eq this.selecting tenant.id}}
+                        @disabled={{or @disabled this.selecting}}
+                        data-test-xero-use-tenant
+                    />
+                </li>
+            {{/each}}
+        </ul>
+        <p class="xero-tenant-hint">{{t "xero.tenants.hint"}}</p>
+    {{else}}
+        <p class="xero-tenant-hint" data-test-xero-no-tenants>{{t "xero.tenants.none"}}</p>
+    {{/if}}
+</div>

@@ -1,0 +1,54 @@
+{
+    "name": "Xero",
+    "version": "0.1.0",
+    "description": "Xero accounting sync for Fleetbase Ledger: invoices, contacts and payments",
+    "repository": "https://github.com/fleetbase/xero",
+    "license": "AGPL-3.0-or-later",
+    "author": "Fleetbase Pte Ltd <hello@fleetbase.io>",
+    "engine": "package.json",
+    "api": "composer.json",
+    "compat": {
+        "console": ">=0.9.6 <1.0.0",
+        "api": "^2.0"
+    },
+    "listing": {
+        "subtitle": "Send Ledger invoices and payments to Xero",
+        "description": "docs/listing.md",
+        "promotional_text": "Connect your Xero organisation and Fleetbase sends each invoice, its customer and its payments across, and brings back payments recorded in Xero.",
+        "category": "accounting",
+        "tags": [
+            "xero",
+            "accounting",
+            "invoicing",
+            "payments",
+            "integration"
+        ],
+        "languages": [
+            "en"
+        ],
+        "icon": "file-invoice-dollar",
+        "hosting": "both",
+        "copyright": "Fleetbase Pte Ltd",
+        "links": {
+            "website": "https://fleetbase.io",
+            "repo": "https://github.com/fleetbase/xero",
+            "support": "https://github.com/fleetbase/fleetbase/discussions",
+            "privacy": "https://fleetbase.io/privacy",
+            "terms": "https://fleetbase.io/terms"
+        },
+        "highlights": [
+            "Invoices arrive in Xero with line items, tax and due date when you send them",
+            "Customers are linked to your existing Xero contacts, or created for you",
+            "Payments sync both ways, so paid in Xero means paid in Fleetbase",
+            "Accounts and tax rates are read from your Xero organisation and mapped once",
+            "A sync log gives the reason for every failure, with a retry button"
+        ],
+        "setup_steps": [
+            "Open Ledger, then Settings, then Accounting sync, and click Connect to Xero",
+            "Sign in to Xero and choose the organisation to connect",
+            "Choose a sales account, payment accounts and a Xero tax rate for each tax you charge",
+            "Choose whether invoices arrive in Xero as draft or approved",
+            "Send an invoice, then check it under Accounting sync, Log"
+        ]
+    }
+}

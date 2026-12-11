@@ -1,0 +1,97 @@
+{
+    "name": "fleetbase/xero-api",
+    "version": "0.1.0",
+    "description": "Xero accounting sync for Fleetbase Ledger: invoices, contacts and payments",
+    "keywords": [
+        "fleetbase-extension",
+        "xero",
+        "accounting",
+        "invoicing",
+        "fleetbase",
+        "ledger"
+    ],
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Fleetbase Pte Ltd.",
+            "email": "hello@fleetbase.io"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "fleetbase/core-api": "^2.0",
+        "fleetbase/ledger-api": "^0.1.2"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.34.1",
+        "nunomaduro/collision": "^8.0",
+        "pestphp/pest": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "symfony/var-dumper": "^7.0",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fleetbase\\Xero\\": "server/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fleetbase\\Xero\\Tests\\": "server/tests/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Fleetbase\\Xero\\Providers\\XeroServiceProvider"
+            ]
+        },
+        "fleetbase": {
+            "sandbox-migrations": false
+        },
+        "fleetbase/xero-api": {
+            "excludes": [
+                "addon",
+                "app",
+                "assets",
+                "config",
+                "tests",
+                "vendor"
+            ]
+        }
+    },
+    "config": {
+        "vendor-dir": "./server_vendor",
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "scripts": {
+        "lint": "php-cs-fixer fix -v",
+        "test:lint": "php-cs-fixer fix -v --dry-run",
+        "test:types": "phpstan analyse --ansi --memory-limit=-1",
+        "test:unit": "php scripts/pest-file-runner.php --colors=always",
+        "test:coverage": "php scripts/coverage-runner.php --coverage --coverage-text --colors=always",
+        "test:coverage:clover": "mkdir -p coverage && php scripts/coverage-file-runner.php --coverage-clover=coverage/clover.xml --colors=always",
+        "coverage:check": [
+            "@test:coverage:clover",
+            "php scripts/coverage-summary.php coverage/clover.xml --fail-under=100"
+        ],
+        "coverage:summary": "php scripts/coverage-summary.php coverage/clover.xml",
+        "coverage:baseline": [
+            "@test:coverage:clover",
+            "@coverage:summary"
+        ],
+        "test": [
+            "@test:lint",
+            "@test:types",
+            "@test:unit"
+        ]
+    }
+}

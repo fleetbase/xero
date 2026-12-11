@@ -1,0 +1,43 @@
+xero:
+  extension-name: Xero
+  card:
+    description: Send invoices, their customers and their payments to Xero, and bring back payments recorded in Xero.
+  connect:
+    connect: Connect to Xero
+    reconnect: Reconnect to Xero
+  options:
+    invoice-status: Invoice status on arrival
+    invoice-status-help: Approved invoices are awaiting payment in Xero straight away. Draft invoices wait for someone to approve them in Xero, and take no payments until then.
+    invoice-status-approved: Approved
+    invoice-status-draft: Draft
+    match-by-email: Match contacts by email
+    match-by-email-help: Link a customer to the Xero contact with the same email address
+    match-by-name: Match contacts by name
+    match-by-name-help: Link a customer to the Xero contact with exactly the same name
+    match-help: A customer nothing matches is created in Xero as a new contact. When several contacts match, the invoice waits in the log until the duplicates are merged in Xero.
+  tenants:
+    use: Use this organisation
+    hint: One Xero organisation is connected per company. To use a different one later, disconnect and reset the connection.
+    none: Xero did not return an organisation. Connect again and tick the organisation to share on Xero's consent screen.
+  admin:
+    menu-title: Xero app
+    loading: Loading the Xero app settings...
+    load-failed: The Xero app settings could not be loaded.
+    redirect-uri-title: Redirect URI
+    redirect-uri-help: Add this address to your app in the Xero developer portal, under Configuration, as a redirect URI. It has to match exactly.
+    redirect-uri-refused: Xero only accepts https addresses, or http://localhost for testing. Give this server a public https address before you connect.
+    redirect-uri-copied: Redirect URI copied.
+    redirect-uri-copy-failed: The redirect URI could not be copied. Select it and copy it by hand.
+    copy: Copy
+    credentials-title: Xero app credentials
+    credentials-help: Create a web app in the Xero developer portal, then enter its client ID and a client secret here. They are stored encrypted and used for every organisation on this instance.
+    from-environment: The client ID and secret come from this server's environment (XERO_CLIENT_ID and XERO_CLIENT_SECRET), so there is nothing to enter here. Change them in the environment.
+    client-id: Client ID
+    client-id-help: From your app in the Xero developer portal, under Configuration.
+    client-secret: Client secret
+    client-secret-help: Generate one in the same place. Xero shows it only once. Leave this empty to keep the secret already saved.
+    save: Save
+    saved: Xero app credentials saved.
+    test: Test
+    test-help: Test asks Xero whether it accepts the client ID and secret in use. Save first to test what you typed.
+    test-failed: The test could not be run.

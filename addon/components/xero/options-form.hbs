@@ -1,0 +1,21 @@
+<div class="xero-options-form" data-test-xero-options ...attributes>
+    <InputGroup @name={{t "xero.options.invoice-status"}} @helpText={{t "xero.options.invoice-status-help"}}>
+        <select
+            class="form-select form-input w-full"
+            aria-label={{t "xero.options.invoice-status"}}
+            disabled={{@disabled}}
+            data-test-xero-invoice-status
+            {{on "change" this.setInvoiceStatus}}
+        >
+            {{#each this.invoiceStatuses as |status|}}
+                <option value={{status.value}} selected={{eq status.value this.invoiceStatus}}>{{t status.labelKey}}</option>
+            {{/each}}
+        </select>
+    </InputGroup>
+    <InputGroup @name={{t "xero.options.match-by-email"}}>
+        <Toggle @isToggled={{this.matchByEmail}} @label={{t "xero.options.match-by-email-help"}} @onToggle={{this.setMatchByEmail}} @disabled={{@disabled}} data-test-xero-match-by-email />
+    </InputGroup>
+    <InputGroup @name={{t "xero.options.match-by-name"}} @helpText={{t "xero.options.match-help"}}>
+        <Toggle @isToggled={{this.matchByName}} @label={{t "xero.options.match-by-name-help"}} @onToggle={{this.setMatchByName}} @disabled={{@disabled}} data-test-xero-match-by-name />
+    </InputGroup>
+</div>
