@@ -33,8 +33,10 @@ xero:
     credentials-help: Create a web app in the Xero developer portal, then enter its client ID and a client secret here. They are stored encrypted and used for every organisation on this instance.
     from-environment: The client ID and secret come from this server's environment (XERO_CLIENT_ID and XERO_CLIENT_SECRET), so there is nothing to enter here. Change them in the environment.
     client-id: Client ID
+    client-id-placeholder: Paste the client ID of your Xero app
     client-id-help: From your app in the Xero developer portal, under Configuration.
     client-secret: Client secret
+    client-secret-placeholder: Paste the client secret of your Xero app
     client-secret-help: Generate one in the same place. Xero shows it only once. Leave this empty to keep the secret already saved.
     save: Save
     saved: Xero app credentials saved.

@@ -6,76 +6,79 @@
     {{else if this.error}}
         <p class="xero-admin-notice is-error" role="alert" data-test-xero-admin-error>{{this.error}}</p>
     {{else}}
-        <ContentPanel @title={{t "xero.admin.redirect-uri-title"}} @open={{true}} @pad={{true}} @panelBodyClass="bg-white dark:bg-gray-800 mb-4">
-            <p class="xero-admin-help">{{t "xero.admin.redirect-uri-help"}}</p>
-            <div class="xero-admin-copy">
-                <code class="xero-admin-code" data-test-xero-redirect-uri>{{this.redirectUri}}</code>
-                <Button @size="sm" @icon="copy" @text={{t "xero.admin.copy"}} @onClick={{this.copyRedirectUri}} data-test-xero-copy />
-            </div>
-            {{#if this.redirectUriRefused}}
-                <p class="xero-admin-notice is-warning" role="alert" data-test-xero-redirect-refused>{{t "xero.admin.redirect-uri-refused"}}</p>
-            {{/if}}
-        </ContentPanel>
+        <div class="space-y-6">
+            <ContentPanel @title={{t "xero.admin.redirect-uri-title"}} @open={{true}} @wrapperClass="bordered-classic">
+                <p class="xero-admin-help">{{t "xero.admin.redirect-uri-help"}}</p>
+                <div class="xero-admin-copy">
+                    <code class="xero-admin-code" data-test-xero-redirect-uri>{{this.redirectUri}}</code>
+                    <Button @size="sm" @icon="copy" @text={{t "xero.admin.copy"}} @onClick={{this.copyRedirectUri}} data-test-xero-copy />
+                </div>
+                {{#if this.redirectUriRefused}}
+                    <p class="xero-admin-notice is-warning" role="alert" data-test-xero-redirect-refused>{{t "xero.admin.redirect-uri-refused"}}</p>
+                {{/if}}
+            </ContentPanel>
 
-        <ContentPanel @title={{t "xero.admin.credentials-title"}} @open={{true}} @pad={{true}} @panelBodyClass="bg-white dark:bg-gray-800 mb-4">
-            {{#if this.fromEnvironment}}
-                <p class="xero-admin-notice" data-test-xero-from-environment>{{t "xero.admin.from-environment"}}</p>
-            {{else}}
-                <p class="xero-admin-help">{{t "xero.admin.credentials-help"}}</p>
-                <InputGroup @name={{t "xero.admin.client-id"}} @helpText={{t "xero.admin.client-id-help"}}>
-                    <input
-                        type="text"
-                        class="form-input w-full"
-                        autocomplete="off"
-                        spellcheck="false"
-                        aria-label={{t "xero.admin.client-id"}}
-                        value={{this.clientId}}
-                        data-test-xero-client-id
-                        {{on "input" this.setClientId}}
-                    />
-                </InputGroup>
-                <InputGroup @name={{t "xero.admin.client-secret"}} @helpText={{t "xero.admin.client-secret-help"}}>
-                    <input
-                        type="password"
-                        class="form-input w-full"
-                        autocomplete="new-password"
-                        aria-label={{t "xero.admin.client-secret"}}
-                        placeholder={{this.secretMask}}
-                        value={{this.clientSecret}}
-                        data-test-xero-client-secret
-                        {{on "input" this.setClientSecret}}
-                    />
-                </InputGroup>
-            {{/if}}
+            <ContentPanel @title={{t "xero.admin.credentials-title"}} @open={{true}} @wrapperClass="bordered-classic">
+                {{#if this.fromEnvironment}}
+                    <p class="xero-admin-notice" data-test-xero-from-environment>{{t "xero.admin.from-environment"}}</p>
+                {{else}}
+                    <p class="xero-admin-help">{{t "xero.admin.credentials-help"}}</p>
+                    <InputGroup @name={{t "xero.admin.client-id"}} @helpText={{t "xero.admin.client-id-help"}}>
+                        <input
+                            type="text"
+                            class="form-input w-full"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-label={{t "xero.admin.client-id"}}
+                            placeholder={{t "xero.admin.client-id-placeholder"}}
+                            value={{this.clientId}}
+                            data-test-xero-client-id
+                            {{on "input" this.setClientId}}
+                        />
+                    </InputGroup>
+                    <InputGroup @name={{t "xero.admin.client-secret"}} @helpText={{t "xero.admin.client-secret-help"}}>
+                        <input
+                            type="password"
+                            class="form-input w-full"
+                            autocomplete="new-password"
+                            aria-label={{t "xero.admin.client-secret"}}
+                            placeholder={{or this.secretMask (t "xero.admin.client-secret-placeholder")}}
+                            value={{this.clientSecret}}
+                            data-test-xero-client-secret
+                            {{on "input" this.setClientSecret}}
+                        />
+                    </InputGroup>
+                {{/if}}
 
-            {{#if this.testResult}}
-                <p class="xero-admin-notice {{if this.testResult.ok 'is-success' 'is-error'}}" role="status" data-test-xero-test-result>{{this.testResult.message}}</p>
-            {{/if}}
+                {{#if this.testResult}}
+                    <p class="xero-admin-notice {{if this.testResult.ok 'is-success' 'is-error'}}" role="status" data-test-xero-test-result>{{this.testResult.message}}</p>
+                {{/if}}
 
-            <p class="xero-admin-help xero-admin-test-help">{{t "xero.admin.test-help"}}</p>
-            <div class="xero-admin-actions">
-                <Button
-                    @size="sm"
-                    @icon="plug-circle-check"
-                    @text={{t "xero.admin.test"}}
-                    @onClick={{perform this.test}}
-                    @isLoading={{this.test.isRunning}}
-                    @disabled={{not this.canTest}}
-                    data-test-xero-test
-                />
-                {{#unless this.fromEnvironment}}
+                <p class="xero-admin-help xero-admin-test-help">{{t "xero.admin.test-help"}}</p>
+                <div class="xero-admin-actions">
                     <Button
-                        @type="primary"
                         @size="sm"
-                        @icon="save"
-                        @text={{t "xero.admin.save"}}
-                        @onClick={{perform this.save}}
-                        @isLoading={{this.save.isRunning}}
-                        @disabled={{this.save.isRunning}}
-                        data-test-xero-save
+                        @icon="plug-circle-check"
+                        @text={{t "xero.admin.test"}}
+                        @onClick={{perform this.test}}
+                        @isLoading={{this.test.isRunning}}
+                        @disabled={{not this.canTest}}
+                        data-test-xero-test
                     />
-                {{/unless}}
-            </div>
-        </ContentPanel>
+                    {{#unless this.fromEnvironment}}
+                        <Button
+                            @type="primary"
+                            @size="sm"
+                            @icon="save"
+                            @text={{t "xero.admin.save"}}
+                            @onClick={{perform this.save}}
+                            @isLoading={{this.save.isRunning}}
+                            @disabled={{this.save.isRunning}}
+                            data-test-xero-save
+                        />
+                    {{/unless}}
+                </div>
+            </ContentPanel>
+        </div>
     {{/if}}
 </div>

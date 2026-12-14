@@ -1,20 +1,13 @@
-> v0.1.0 ~ "Invoices and payments in Xero"
+> v0.1.1 ~ "Logo, admin screen and placeholders"
 
 ---
-## Highlights
+## Fixes
 
-- **Xero joins Ledger's accounting sync.** Connect a Xero organisation from Ledger, then Settings, then Accounting sync. Each invoice sent in Fleetbase arrives in Xero with its line items, tax and due date.
-- **Customers are matched, not duplicated.** A customer is linked to the Xero contact with the same email or name, and created only when nothing matches.
-- **Payments both ways.** Payments recorded in Ledger are sent to Xero; payments recorded in Xero are read every 15 minutes and mark the Fleetbase invoice paid.
-- **Draft or approved.** Choose how invoices arrive in Xero.
-- **Self-hosted setup screen.** An instance administrator enters the instance's own Xero app credentials under Admin, then Xero, copies the redirect URI from there, and tests them.
+- **The Xero logo shows on Ledger's Accounting sync card.** It was loaded from a path that does not exist when the engine comes from the registry, so the card showed a broken image. The logo is now part of the extension's boot code.
+- **The admin screen looks like the rest of Admin.** Its two panels use the console's standard panel style and spacing.
+- **Placeholders on the client ID and client secret fields.** A saved secret is still shown masked.
 
 ---
 ## Requirements
 
-Fleetbase with Ledger 0.1.2 or newer.
-
----
-## Not in this release
-
-Credit notes and refunds, bills, items and tracking categories, invoice PDFs, and webhooks from Xero.
+Fleetbase 0.9.6 or newer, with Ledger 0.1.2 or newer.

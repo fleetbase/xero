@@ -70,6 +70,8 @@ module('Integration | Component | xero/admin-settings', function (hooks) {
         assert.dom('[data-test-xero-redirect-refused]').doesNotExist();
         assert.dom('[data-test-xero-client-id]').hasValue('');
         assert.dom('[data-test-xero-client-secret]').hasValue('');
+        assert.dom('[data-test-xero-client-id]').hasAttribute('placeholder', this.t('xero.admin.client-id-placeholder'));
+        assert.dom('[data-test-xero-client-secret]').hasAttribute('placeholder', this.t('xero.admin.client-secret-placeholder'));
     });
 
     test('a stored secret is shown as its mask and never as a value', async function (assert) {
