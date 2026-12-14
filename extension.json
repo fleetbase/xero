@@ -1,6 +1,6 @@
 {
     "name": "Xero",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Xero accounting sync for Fleetbase Ledger: invoices, contacts and payments",
     "repository": "https://github.com/fleetbase/xero",
     "license": "AGPL-3.0-or-later",

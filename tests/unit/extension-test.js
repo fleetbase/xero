@@ -46,7 +46,7 @@ module('Unit | extension', function (hooks) {
         assert.strictEqual(value.key, 'xero');
         assert.strictEqual(value.label, 'xero.extension-name');
         assert.strictEqual(value.description, 'xero.card.description');
-        assert.strictEqual(value.logo, '/engines-dist/images/xero-sync.svg');
+        assert.true(value.logo.startsWith('data:image/png;base64,'), 'the logo is inlined');
 
         for (const [slot, name] of [
             ['connectButton', 'xero/connect-button'],
