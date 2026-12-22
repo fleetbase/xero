@@ -9,7 +9,8 @@ const LEDGER_NAMESPACE = 'ledger/int/v1';
 const CREDENTIALS_PATH = 'accounting/providers/xero/app-credentials';
 
 /**
- * Where a self-hosted instance's administrator sets up the Xero app the instance connects with.
+ * Where a self-hosted instance's administrator sets up the Xero app the instance connects with:
+ * System admin › Extensions › Xero › Xero app.
  *
  * Ledger keeps the client id and secret (encrypted) and serves them masked, for every accounting
  * provider alike. This extension's own API adds what is particular to Xero: the redirect URI to
@@ -17,6 +18,9 @@ const CREDENTIALS_PATH = 'accounting/providers/xero/app-credentials';
  *
  * When the server's environment provides the credentials, the form is not offered: what is
  * typed here would not be used.
+ *
+ * Edits are reported to the console's settings bar (`changes`), whose Save and Discard run
+ * `save` and `discard`, as on the console's own admin pages.
  */
 export default class XeroAdminSettingsComponent extends Component {
     @service fetch;
@@ -25,6 +29,8 @@ export default class XeroAdminSettingsComponent extends Component {
 
     @tracked app = null;
     @tracked clientId = '';
+    /** The client id as saved, to tell what changed. */
+    @tracked savedClientId = '';
     @tracked clientSecret = '';
     /** The secret as Ledger shows it once one is stored: a mask, never the value. */
     @tracked secretMask = '';
@@ -48,6 +54,23 @@ export default class XeroAdminSettingsComponent extends Component {
         return Boolean(this.app) && this.app.redirect_uri_allowed === false;
     }
 
+    /** What the settings bar lists as unsaved: an edited client id, a newly typed secret. */
+    get changes() {
+        if (!this.app || this.fromEnvironment) {
+            return [];
+        }
+
+        const changes = [];
+        if (this.clientId.trim() !== this.savedClientId) {
+            changes.push(this.intl.t('xero.admin.client-id'));
+        }
+        if (this.clientSecret.trim() !== '') {
+            changes.push(this.intl.t('xero.admin.client-secret'));
+        }
+
+        return changes;
+    }
+
     get canTest() {
         return Boolean(this.app?.configured) && this.test.isIdle;
     }
@@ -64,7 +87,7 @@ export default class XeroAdminSettingsComponent extends Component {
         }
     }
 
-    @task *save() {
+    @task({ drop: true }) *save() {
         try {
             // An empty secret keeps the stored one; that is Ledger's rule for every provider.
             const credentials = yield this.fetch.put(
@@ -78,6 +101,7 @@ export default class XeroAdminSettingsComponent extends Component {
             this.testResult = null;
             this.notifications.success(this.intl.t('xero.admin.saved'));
         } catch (error) {
+            // Reported through notifications, which is how the settings bar knows to keep the changes.
             this.notifications.serverError(error);
         }
     }
@@ -94,16 +118,25 @@ export default class XeroAdminSettingsComponent extends Component {
         const values = credentials?.values ?? {};
 
         this.clientId = typeof values.client_id === 'string' ? values.client_id : '';
+        this.savedClientId = this.clientId;
         this.secretMask = typeof values.client_secret === 'string' ? values.client_secret : '';
         this.clientSecret = '';
     }
 
+    @action discard() {
+        this.clientId = this.savedClientId;
+        this.clientSecret = '';
+    }
+
+    /** A result was about the saved credentials: once they are edited, it no longer says anything about what is on screen. */
     @action setClientId(event) {
         this.clientId = event.target.value;
+        this.testResult = null;
     }
 
     @action setClientSecret(event) {
         this.clientSecret = event.target.value;
+        this.testResult = null;
     }
 
     @action async copyRedirectUri() {

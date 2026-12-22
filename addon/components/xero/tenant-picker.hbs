@@ -6,7 +6,7 @@
                     <div class="xero-tenant-details">
                         <div class="xero-tenant-name">{{tenant.name}}</div>
                         {{#if (or tenant.country tenant.currency)}}
-                            <div class="xero-tenant-meta">{{tenant.country}} {{tenant.currency}}</div>
+                            <div class="xero-tenant-meta">{{tenant.country}}{{#if (and tenant.country tenant.currency)}} · {{/if}}{{tenant.currency}}</div>
                         {{/if}}
                     </div>
                     <Button
