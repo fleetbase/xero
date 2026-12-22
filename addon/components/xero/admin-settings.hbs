@@ -10,7 +10,7 @@
         </div>
     {{else}}
         <Settings::Section @title={{t "xero.admin.redirect-uri-title"}} data-test-xero-admin-redirect>
-            <Settings::Row @label={{t "xero.admin.redirect-uri-label"}} @sub={{t "xero.admin.redirect-uri-help"}} @stacked={{true}}>
+            <Settings::Row @label={{t "xero.admin.redirect-uri-label"}} @sub={{t "xero.admin.redirect-uri-sub"}} @tip={{t "xero.admin.redirect-uri-help"}} @stacked={{true}}>
                 <div class="xero-admin-copy">
                     <code class="xero-admin-code" title={{this.redirectUri}} data-test-xero-redirect-uri>{{this.redirectUri}}</code>
                     <Button @size="xs" @icon="copy" @text={{t "xero.admin.copy"}} @onClick={{this.copyRedirectUri}} @disabled={{not this.redirectUri}} data-test-xero-copy />
@@ -48,7 +48,7 @@
                         </div>
                     </div>
                 {{else}}
-                    <Settings::Row @label={{t "xero.admin.client-id"}} @sub={{t "xero.admin.client-id-help"}} @for="xero-client-id">
+                    <Settings::Row @label={{t "xero.admin.client-id"}} @sub={{t "xero.admin.client-id-sub"}} @tip={{t "xero.admin.client-id-help"}} @for="xero-client-id">
                         <input
                             id="xero-client-id"
                             type="text"
@@ -62,7 +62,7 @@
                             {{on "input" this.setClientId}}
                         />
                     </Settings::Row>
-                    <Settings::Row @label={{t "xero.admin.client-secret"}} @sub={{t "xero.admin.client-secret-help"}} @for="xero-client-secret">
+                    <Settings::Row @label={{t "xero.admin.client-secret"}} @sub={{t "xero.admin.client-secret-sub"}} @tip={{t "xero.admin.client-secret-help"}} @for="xero-client-secret">
                         <input
                             id="xero-client-secret"
                             type="password"

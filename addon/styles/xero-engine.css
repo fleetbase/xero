@@ -121,7 +121,12 @@
     flex-shrink: 0;
 }
 
-/* The administrator's page: the redirect URI, one line, cut with an ellipsis; Copy takes the whole of it. */
+/* The administrator's page. Its sections stay the settings column's own children, spaced by its gap. */
+.xero-admin {
+    display: contents;
+}
+
+/* The redirect URI, one line, cut with an ellipsis; Copy takes the whole of it. */
 .xero-admin-copy {
     display: flex;
     align-items: center;
