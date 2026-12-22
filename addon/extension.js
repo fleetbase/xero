@@ -28,6 +28,8 @@ export default {
 
         // A self-hosted instance connects through its own Xero app. Its administrator enters
         // that app's client id and secret here, and copies the redirect URI to register in Xero.
+        // System admin lists it under Extensions › Xero; description, keywords and settings feed
+        // the admin search.
         menu.registerAdminMenuPanel(
             intl.t('xero.extension-name'),
             [
@@ -35,6 +37,14 @@ export default {
                     title: intl.t('xero.admin.menu-title'),
                     icon: 'key',
                     slug: 'xero-app',
+                    priority: 10,
+                    description: intl.t('xero.admin.menu-description'),
+                    keywords: ['xero', 'accounting', 'oauth', 'client id', 'client secret', 'redirect uri', 'callback'],
+                    settings: [
+                        { label: intl.t('xero.admin.redirect-uri-label'), section: intl.t('xero.admin.redirect-uri-title'), keywords: ['callback', 'redirect'] },
+                        { label: intl.t('xero.admin.client-id'), section: intl.t('xero.admin.credentials-title') },
+                        { label: intl.t('xero.admin.client-secret'), section: intl.t('xero.admin.credentials-title') },
+                    ],
                     component: new ExtensionComponent(ENGINE, 'xero/admin-settings'),
                 }),
             ],

@@ -1,84 +1,98 @@
-<div class="xero-admin-settings" data-test-xero-admin ...attributes>
+{{! System admin › Extensions › Xero › Xero app. The console heads the page and draws its column; this draws the sections. Changes are saved and discarded by the console's settings bar (Settings::Draft). }}
+<div class="xero-admin" data-settings-ignore data-test-xero-admin ...attributes>
     {{#if this.load.isRunning}}
-        <div class="flex items-center justify-center">
-            <Spinner @loadingMessage={{t "xero.admin.loading"}} />
-        </div>
+        <Skeleton::WindowSettings @label={{t "xero.admin.loading"}} @embedded={{true}} />
     {{else if this.error}}
-        <p class="xero-admin-notice is-error" role="alert" data-test-xero-admin-error>{{this.error}}</p>
+        <div class="fb-settings-notice is-danger" role="alert">
+            <FaIcon @icon="triangle-exclamation" />
+            <span class="fb-settings-notice-text" data-test-xero-admin-error>{{this.error}}</span>
+            <Button @size="xs" @text={{t "xero.admin.try-again"}} @onClick={{perform this.load}} data-test-xero-admin-retry />
+        </div>
     {{else}}
-        <div class="space-y-6">
-            <ContentPanel @title={{t "xero.admin.redirect-uri-title"}} @open={{true}} @wrapperClass="bordered-classic">
-                <p class="xero-admin-help">{{t "xero.admin.redirect-uri-help"}}</p>
+        <Settings::Section @title={{t "xero.admin.redirect-uri-title"}} data-test-xero-admin-redirect>
+            <Settings::Row @label={{t "xero.admin.redirect-uri-label"}} @sub={{t "xero.admin.redirect-uri-help"}} @stacked={{true}}>
                 <div class="xero-admin-copy">
-                    <code class="xero-admin-code" data-test-xero-redirect-uri>{{this.redirectUri}}</code>
-                    <Button @size="sm" @icon="copy" @text={{t "xero.admin.copy"}} @onClick={{this.copyRedirectUri}} data-test-xero-copy />
+                    <code class="xero-admin-code" title={{this.redirectUri}} data-test-xero-redirect-uri>{{this.redirectUri}}</code>
+                    <Button @size="xs" @icon="copy" @text={{t "xero.admin.copy"}} @onClick={{this.copyRedirectUri}} @disabled={{not this.redirectUri}} data-test-xero-copy />
                 </div>
-                {{#if this.redirectUriRefused}}
-                    <p class="xero-admin-notice is-warning" role="alert" data-test-xero-redirect-refused>{{t "xero.admin.redirect-uri-refused"}}</p>
-                {{/if}}
-            </ContentPanel>
+            </Settings::Row>
+            {{#if this.redirectUriRefused}}
+                <div class="fb-settings-row">
+                    <div class="fb-settings-notice is-warning" role="alert" data-test-xero-redirect-refused>
+                        <FaIcon @icon="triangle-exclamation" />
+                        <span class="fb-settings-notice-text">{{t "xero.admin.redirect-uri-refused"}}</span>
+                    </div>
+                </div>
+            {{/if}}
+        </Settings::Section>
 
-            <ContentPanel @title={{t "xero.admin.credentials-title"}} @open={{true}} @wrapperClass="bordered-classic">
+        <Settings::Section @title={{t "xero.admin.credentials-title"}} @tip={{t "xero.admin.credentials-help"}} data-test-xero-admin-credentials>
+            <:actions>
+                <Button
+                    @size="xs"
+                    @icon="plug-circle-check"
+                    @text={{t "xero.admin.test"}}
+                    @helpText={{t "xero.admin.test-help"}}
+                    @onClick={{perform this.test}}
+                    @isLoading={{this.test.isRunning}}
+                    @disabled={{not this.canTest}}
+                    data-test-xero-test
+                />
+            </:actions>
+            <:default>
                 {{#if this.fromEnvironment}}
-                    <p class="xero-admin-notice" data-test-xero-from-environment>{{t "xero.admin.from-environment"}}</p>
+                    <div class="fb-settings-row">
+                        <div class="fb-settings-notice" data-test-xero-from-environment>
+                            <FaIcon @icon="server" />
+                            <span class="fb-settings-notice-text">{{t "xero.admin.from-environment"}}</span>
+                        </div>
+                    </div>
                 {{else}}
-                    <p class="xero-admin-help">{{t "xero.admin.credentials-help"}}</p>
-                    <InputGroup @name={{t "xero.admin.client-id"}} @helpText={{t "xero.admin.client-id-help"}}>
+                    <Settings::Row @label={{t "xero.admin.client-id"}} @sub={{t "xero.admin.client-id-help"}} @for="xero-client-id">
                         <input
+                            id="xero-client-id"
                             type="text"
-                            class="form-input w-full"
+                            class="form-input"
                             autocomplete="off"
                             spellcheck="false"
-                            aria-label={{t "xero.admin.client-id"}}
                             placeholder={{t "xero.admin.client-id-placeholder"}}
                             value={{this.clientId}}
+                            disabled={{this.save.isRunning}}
                             data-test-xero-client-id
                             {{on "input" this.setClientId}}
                         />
-                    </InputGroup>
-                    <InputGroup @name={{t "xero.admin.client-secret"}} @helpText={{t "xero.admin.client-secret-help"}}>
+                    </Settings::Row>
+                    <Settings::Row @label={{t "xero.admin.client-secret"}} @sub={{t "xero.admin.client-secret-help"}} @for="xero-client-secret">
                         <input
+                            id="xero-client-secret"
                             type="password"
-                            class="form-input w-full"
+                            class="form-input"
                             autocomplete="new-password"
-                            aria-label={{t "xero.admin.client-secret"}}
                             placeholder={{or this.secretMask (t "xero.admin.client-secret-placeholder")}}
                             value={{this.clientSecret}}
+                            disabled={{this.save.isRunning}}
                             data-test-xero-client-secret
                             {{on "input" this.setClientSecret}}
                         />
-                    </InputGroup>
+                    </Settings::Row>
                 {{/if}}
-
                 {{#if this.testResult}}
-                    <p class="xero-admin-notice {{if this.testResult.ok 'is-success' 'is-error'}}" role="status" data-test-xero-test-result>{{this.testResult.message}}</p>
+                    <div class="fb-settings-row">
+                        <div class="fb-settings-notice {{if this.testResult.ok 'is-success' 'is-danger'}}" role="status" data-test-xero-test-result>
+                            <FaIcon @icon={{if this.testResult.ok "circle-check" "triangle-exclamation"}} />
+                            <span class="fb-settings-notice-text">{{this.testResult.message}}</span>
+                        </div>
+                    </div>
+                {{else if this.changes.length}}
+                    <div class="fb-settings-row">
+                        <span class="fb-settings-muted" data-test-xero-test-unsaved>{{t "xero.admin.test-unsaved"}}</span>
+                    </div>
                 {{/if}}
+            </:default>
+        </Settings::Section>
 
-                <p class="xero-admin-help xero-admin-test-help">{{t "xero.admin.test-help"}}</p>
-                <div class="xero-admin-actions">
-                    <Button
-                        @size="sm"
-                        @icon="plug-circle-check"
-                        @text={{t "xero.admin.test"}}
-                        @onClick={{perform this.test}}
-                        @isLoading={{this.test.isRunning}}
-                        @disabled={{not this.canTest}}
-                        data-test-xero-test
-                    />
-                    {{#unless this.fromEnvironment}}
-                        <Button
-                            @type="primary"
-                            @size="sm"
-                            @icon="save"
-                            @text={{t "xero.admin.save"}}
-                            @onClick={{perform this.save}}
-                            @isLoading={{this.save.isRunning}}
-                            @disabled={{this.save.isRunning}}
-                            data-test-xero-save
-                        />
-                    {{/unless}}
-                </div>
-            </ContentPanel>
-        </div>
+        {{#unless this.fromEnvironment}}
+            <Settings::Draft @changes={{this.changes}} @onSave={{perform this.save}} @onDiscard={{this.discard}} data-test-xero-draft />
+        {{/unless}}
     {{/if}}
 </div>

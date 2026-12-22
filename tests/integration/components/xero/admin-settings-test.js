@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, fillIn } from '@ember/test-helpers';
+import { render, click, fillIn, settled } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 
@@ -57,6 +57,13 @@ module('Integration | Component | xero/admin-settings', function (hooks) {
         );
 
         this.t = (key) => this.owner.lookup('service:intl').t(key);
+
+        // The console's settings bar: its Save and Discard run the page's draft.
+        this.draft = () => this.owner.lookup('service:settings-draft').sources.find((source) => source.args?.onSave);
+        this.saveDraft = async () => {
+            await this.draft().save();
+            await settled();
+        };
     });
 
     test('it loads the redirect URI from Xero and the credentials from Ledger', async function (assert) {
@@ -93,7 +100,8 @@ module('Integration | Component | xero/admin-settings', function (hooks) {
 
         this.answers.app = { ...this.answers.app, configured: true, source: 'saved' };
         this.answers.credentials = { fields: [], values: { client_id: 'new-id', client_secret: MASK }, source: 'saved' };
-        await click('[data-test-xero-save]');
+        assert.deepEqual(this.draft().fields, [this.t('xero.admin.client-id'), this.t('xero.admin.client-secret')], 'the settings bar lists both');
+        await this.saveDraft();
 
         assert.deepEqual(this.calls.requests.slice(2), [
             { method: 'PUT', path: CREDENTIALS_PATH, data: { values: { client_id: 'new-id', client_secret: 'new-secret' } }, namespace: 'ledger/int/v1' },
@@ -102,6 +110,22 @@ module('Integration | Component | xero/admin-settings', function (hooks) {
         assert.deepEqual(this.calls.success, [this.t('xero.admin.saved')]);
         assert.dom('[data-test-xero-client-id]').hasValue('new-id');
         assert.dom('[data-test-xero-client-secret]').hasValue('', 'the secret typed is not kept on screen');
+        assert.deepEqual(this.draft().fields, [], 'nothing is left unsaved');
+    });
+
+    test('discarding puts back what was saved', async function (assert) {
+        this.answers.credentials = { fields: [], values: { client_id: 'saved-id', client_secret: MASK }, source: 'saved' };
+
+        await render(hbs`<Xero::AdminSettings />`);
+        await fillIn('[data-test-xero-client-id]', 'other-id');
+        await fillIn('[data-test-xero-client-secret]', 'other-secret');
+
+        this.draft().discard();
+        await settled();
+
+        assert.dom('[data-test-xero-client-id]').hasValue('saved-id');
+        assert.dom('[data-test-xero-client-secret]').hasValue('');
+        assert.deepEqual(this.draft().fields, []);
     });
 
     test('a refused save is reported and nothing is lost', async function (assert) {
@@ -109,7 +133,7 @@ module('Integration | Component | xero/admin-settings', function (hooks) {
         await fillIn('[data-test-xero-client-id]', 'new-id');
 
         this.answers.credentials = new Error('Not allowed.');
-        await click('[data-test-xero-save]');
+        await this.saveDraft();
 
         assert.strictEqual(this.calls.serverError.length, 1);
         assert.deepEqual(this.calls.success, []);
@@ -130,7 +154,7 @@ module('Integration | Component | xero/admin-settings', function (hooks) {
         await click('[data-test-xero-test]');
 
         assert.dom('[data-test-xero-test-result]').hasText('Xero does not recognise this client ID and secret.');
-        assert.dom('[data-test-xero-test-result]').hasClass('is-error');
+        assert.dom('[data-test-xero-test-result]').hasClass('is-danger');
 
         this.answers.test = new Error('Network down.');
         await click('[data-test-xero-test]');
@@ -152,7 +176,7 @@ module('Integration | Component | xero/admin-settings', function (hooks) {
         assert.dom('[data-test-xero-from-environment]').exists();
         assert.dom('[data-test-xero-client-id]').doesNotExist();
         assert.dom('[data-test-xero-client-secret]').doesNotExist();
-        assert.dom('[data-test-xero-save]').doesNotExist('nothing to save');
+        assert.dom('[data-test-xero-draft]').doesNotExist('nothing to save');
         assert.dom('[data-test-xero-redirect-uri]').hasText(REDIRECT_URI);
         assert.dom('[data-test-xero-test]').isNotDisabled();
     });
