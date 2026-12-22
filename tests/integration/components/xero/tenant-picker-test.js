@@ -27,7 +27,7 @@ module('Integration | Component | xero/tenant-picker', function (hooks) {
 
         assert.dom('[data-test-xero-tenant]').exists({ count: 2 });
         assert.dom('[data-test-xero-tenant="tenant-1"] .xero-tenant-name').hasText('Acme Limited');
-        assert.dom('[data-test-xero-tenant="tenant-1"] .xero-tenant-meta').hasText('NZ NZD');
+        assert.dom('[data-test-xero-tenant="tenant-1"] .xero-tenant-meta').hasText('NZ · NZD');
         assert.dom('[data-test-xero-tenant="tenant-2"] .xero-tenant-meta').doesNotExist();
     });
 
