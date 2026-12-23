@@ -21,9 +21,13 @@ xero:
     none: Xero did not return an organisation. Connect again and tick the organisation to share on Xero's consent screen.
   admin:
     menu-title: Xero app
+    menu-description: The Xero app this instance connects with, its redirect URI and credentials
+    try-again: Try again
     loading: Loading the Xero app settings...
     load-failed: The Xero app settings could not be loaded.
     redirect-uri-title: Redirect URI
+    redirect-uri-label: Address to register in Xero
+    redirect-uri-sub: Add it to your Xero app as a redirect URI; it must match exactly
     redirect-uri-help: Add this address to your app in the Xero developer portal, under Configuration, as a redirect URI. It has to match exactly.
     redirect-uri-refused: Xero only accepts https addresses, or http://localhost for testing. Give this server a public https address before you connect.
     redirect-uri-copied: Redirect URI copied.
@@ -33,13 +37,15 @@ xero:
     credentials-help: Create a web app in the Xero developer portal, then enter its client ID and a client secret here. They are stored encrypted and used for every organisation on this instance.
     from-environment: The client ID and secret come from this server's environment (XERO_CLIENT_ID and XERO_CLIENT_SECRET), so there is nothing to enter here. Change them in the environment.
     client-id: Client ID
-    client-id-placeholder: Paste the client ID of your Xero app
+    client-id-placeholder: Paste the client ID
     client-id-help: From your app in the Xero developer portal, under Configuration.
+    client-id-sub: From your Xero app, under Configuration
     client-secret: Client secret
-    client-secret-placeholder: Paste the client secret of your Xero app
+    client-secret-placeholder: Paste the client secret
     client-secret-help: Generate one in the same place. Xero shows it only once. Leave this empty to keep the secret already saved.
-    save: Save
+    client-secret-sub: Leave empty to keep the saved secret
     saved: Xero app credentials saved.
     test: Test
-    test-help: Test asks Xero whether it accepts the client ID and secret in use. Save first to test what you typed.
+    test-help: Asks Xero whether it accepts the client ID and secret in use. Save first to test what you typed.
+    test-unsaved: Test checks the saved credentials. Save your changes to test them.
     test-failed: The test could not be run.
